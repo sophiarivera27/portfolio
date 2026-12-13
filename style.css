@@ -1,0 +1,154 @@
+/* ---------- Basics ---------- */
+:root {
+  --ink: #111;
+  --muted: #777;
+  --line: #e6e6e6;
+  --bg: #fff;
+  --placeholder: #f1f1f1;
+  --sidebar-w: 240px;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Sidebar (left column) ---------- */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  padding: 40px 28px;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.site-name { font-size: 17px; font-weight: 600; display: block; }
+.site-tagline { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.nav-group { margin-top: 32px; }
+.nav-group h4 {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.nav-group h4 a:hover { color: var(--ink); }
+.nav-group ul { list-style: none; }
+.nav-group li a {
+  display: block;
+  padding: 2px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.nav-group li a:hover, .nav-group a.active { color: var(--ink); }
+.nav-group a.active { font-weight: 600; }
+
+/* ---------- Main area ---------- */
+.main {
+  margin-left: var(--sidebar-w);
+  padding: 40px 56px 96px;
+  max-width: calc(var(--sidebar-w) + 1100px);
+}
+.section + .section { margin-top: 72px; }
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Grid of cards on the home page */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 40px 28px;
+}
+.card .thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--placeholder);
+  overflow: hidden;
+}
+.card .thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease, opacity .2s;
+}
+.card:hover .thumb img { transform: scale(1.02); opacity: .92; }
+.card h3 { font-size: 15px; font-weight: 600; margin-top: 12px; }
+.card p { font-size: 13px; color: var(--muted); }
+
+/* Placeholder shown when an image file is missing */
+.ph {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  min-height: 200px;
+  background: var(--placeholder);
+  color: #aaa; font-size: 12px; text-align: center; padding: 12px;
+}
+
+/* ---------- Project page ---------- */
+.project { max-width: 860px; }
+.back { font-size: 13px; color: var(--muted); }
+.back:hover { color: var(--ink); }
+.project h1 { font-size: 28px; font-weight: 600; line-height: 1.25; margin-top: 24px; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.meta span + span::before { content: "·"; margin: 0 8px; }
+.blocks { margin-top: 36px; }
+.blocks > * + * { margin-top: 28px; }
+.blocks p.text { max-width: 640px; font-size: 16px; }
+.blocks h2 { font-size: 17px; font-weight: 600; margin-top: 48px; }
+figure img { width: 100%; background: var(--placeholder); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.row { display: grid; gap: 16px; }
+.row.n2 { grid-template-columns: 1fr 1fr; }
+.row.n3 { grid-template-columns: 1fr 1fr 1fr; }
+.video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.links a, .blocks p.text a { border-bottom: 1px solid var(--line); }
+.links a:hover, .blocks p.text a:hover { border-color: var(--ink); }
+.links a + a { margin-left: 18px; }
+
+.pager {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 80px; padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.pager a { color: var(--muted); }
+.pager a:hover { color: var(--ink); }
+
+/* ---------- About page ---------- */
+.about { max-width: 640px; }
+.about .portrait { width: 220px; margin-bottom: 28px; }
+.about p { font-size: 16px; }
+.about p + p { margin-top: 16px; }
+.about .links { margin-top: 28px; font-size: 14px; }
+
+/* ---------- Phones / small screens ---------- */
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 24px 20px;
+  }
+  .nav-group { margin-top: 18px; }
+  .nav-group ul { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .main { margin-left: 0; padding: 28px 20px 64px; }
+  .row.n2, .row.n3 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Rounded image corners (change --radius to adjust) ---------- */
+:root { --radius: 8px; }
+.card .thumb, figure img, .ph, .video, .portrait img { border-radius: var(--radius); overflow: hidden; }
